@@ -347,6 +347,14 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 
+
+
+
+
+
+
+
+
 var RastroPage = /** @class */ (function () {
     function RastroPage(navCtrl, navParams, loadingCtrl, translateService, platform, veiculoService, velocidadePipe, distanciaPipe, datePipe) {
         var _this = this;
