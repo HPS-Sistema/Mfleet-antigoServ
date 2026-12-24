@@ -138,9 +138,11 @@
   "DISABLE": "Desativar",
   "ENABLE": "Ativar",
   
-  "INSTANT_BLOCK": "Bloqueio instantâneo", 
+  "INSTANT_BLOCK": "Bloqueio instantâneo",
+  
   "PISCA": "Pisca",
-  "SIREN": "Sirene", 
+  "SIREN": "Sirene",
+  
   "IMMOBILIZER": "Imobilizador",
   "LATCH_5_WHEEL": "Trava 5 rodas",
   "EXCESS": "Excesso",
