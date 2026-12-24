@@ -29444,7 +29444,6 @@ page-veiculo-menu ion-list .item ion-icon[item-start] {
   background: rgba(245, 165, 0, 0.14);
   border: 1px solid rgba(245, 165, 0, 0.28);
 }
-
 page-veiculo-menu ion-list .item ion-icon[item-start]::before {
   font-size: 21px !important;
 }
