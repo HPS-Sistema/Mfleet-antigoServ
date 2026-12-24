@@ -136,8 +136,11 @@
   "POSITION": "Position",
   "DISABLE": "Disable",
   "ENABLE": "Enable",
+  
+  
   "INSTANT_BLOCK": "Instant Block",
-  "PISCA": "Flashes Alert", 
+  "PISCA": "Flashes Alert",
+  
   "SIREN": "Siren",
   "IMMOBILIZER": "Immobilizer",
   
