@@ -317,11 +317,29 @@ var VeiculoService = /** @class */ (function () {
         });
         return Promise.all(tarefas);
     };
+    VeiculoService.prototype.aplicarFiltroVelocidade = function (lista) {
+        var f = this.filtroVelocidade;
+        if (!lista || !f || f.valor === null || f.valor === undefined || f.valor === '' || isNaN(Number(f.valor))) {
+            return lista;
+        }
+        var alvo = Number(f.valor);
+        return lista.filter(function (v) {
+            var vel = Number(v.velocidade) || 0;
+            if (f.op === '<') {
+                return vel < alvo;
+            }
+            if (f.op === '=') {
+                return vel === alvo;
+            }
+            return vel > alvo;
+        });
+    };
     VeiculoService.prototype.iniciarTimeDataStore = function () {
         var _this = this;
         this.pararTimeDataStore();
         this.subscribeTimeDataStore = Object(__WEBPACK_IMPORTED_MODULE_7_rxjs_observable_interval__["interval"])(90000).subscribe(function () {
             _this.getVeiculos(_this.ultimoFiltro).subscribe(function (data) {
+                data = _this.aplicarFiltroVelocidade(data);
                 if (data && data.length) {
                     _this.veiculos = data;
                     _this.veiculos.forEach(function (veiculo) {
@@ -1063,8 +1081,6 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 
 
-
-
 /**
  * Most apps have the concept of a User. This is a simple provider
  * with stubs for login/signup/etc.
@@ -1306,35 +1322,6 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // The translate loader needs to know where to load i18n files
 // in Ionic's static asset pipeline.
@@ -1996,9 +1983,6 @@ var Api = /** @class */ (function () {
 /* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "c", function() { return __WEBPACK_IMPORTED_MODULE_2__settings_settings__["a"]; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_3__user_user__ = __webpack_require__(412);
 /* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "d", function() { return __WEBPACK_IMPORTED_MODULE_3__user_user__["a"]; });
-
-
-
 
 //# sourceMappingURL=index.js.map
 
