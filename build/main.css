@@ -29296,4 +29296,51 @@ page-rastro .rastro-distancia strong {
   color: #f5a500;
   font-weight: 700;
 }
+/* filtro de velocidade (tela de filtro) */
+page-search .filtro-velocidade .vel-campos {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+page-search .filtro-velocidade .vel-op,
+page-search .filtro-velocidade .vel-valor {
+  height: 34px;
+  border: 1px solid #c8ced8;
+  border-radius: 8px;
+  background: #fff;
+  color: #111827;
+  font-size: 1em;
+  outline: none;
+}
+
+page-search .filtro-velocidade .vel-op {
+  width: 58px;
+  padding: 0 6px;
+  text-align: center;
+  cursor: pointer;
+}
+
+page-search .filtro-velocidade .vel-valor {
+  width: 90px;
+  padding: 0 10px;
+  text-align: right;
+}
+
+page-search .filtro-velocidade .vel-op:focus,
+page-search .filtro-velocidade .vel-valor:focus {
+  border-color: #f5a500;
+  box-shadow: 0 0 0 3px rgba(245, 165, 0, 0.25);
+}
+
+page-search .item-md.filtro-velocidade .label-md {
+  color: #999;
+}
+
+page-search .filtro-velocidade .vel-unidade {
+  color: #6b7280;
+  font-size: 0.9em;
+}
 /* ===== FIM TEMA HPS ===== */
