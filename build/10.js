@@ -20,12 +20,6 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 
-
-
-
-
-
-
 var SearchPageModule = /** @class */ (function () {
     function SearchPageModule() {
     }
@@ -118,11 +112,6 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-
-
-
-
-
 
 var LoginPage = /** @class */ (function () {
     function LoginPage(navCtrl, user, toastCtrl, loadingCtrl, translateService, alertCtrl) {
@@ -339,21 +328,6 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 var SearchPage = /** @class */ (function () {
     function SearchPage(navCtrl, navParams, items, formBuilder, modalCtrl, translateService, user, app, searchService, loadingCtrl, veiculoService, toastCtrl, distanciaPipe, datePipe, velocidadePipe) {
         var _this = this;
@@ -399,6 +373,8 @@ var SearchPage = /** @class */ (function () {
             clienteMae: new __WEBPACK_IMPORTED_MODULE_6__angular_forms__["FormControl"]({ value: '', disabled: false }),
             dscVei: new __WEBPACK_IMPORTED_MODULE_6__angular_forms__["FormControl"]({ value: '', disabled: false }),
             ativoCMae: new __WEBPACK_IMPORTED_MODULE_6__angular_forms__["FormControl"]({ value: '', disabled: false }),
+            velOp: new __WEBPACK_IMPORTED_MODULE_6__angular_forms__["FormControl"]({ value: '>', disabled: false }),
+            velValor: new __WEBPACK_IMPORTED_MODULE_6__angular_forms__["FormControl"]({ value: '', disabled: false }),
         });
         var user = this.user._user;
         var filtro = new __WEBPACK_IMPORTED_MODULE_0__models_filtro_veiculo__["a" /* FiltroVeiculo */]();
@@ -480,6 +456,7 @@ var SearchPage = /** @class */ (function () {
         if (this.user._user.clienteId !== null) {
             filtroVeiculo.lstClienteId = this.user._user.clienteFilho;
         }
+        this.veiculoService.filtroVelocidade = { op: filtro.velOp || '>', valor: filtro.velValor };
         this.veiculoService.ultimoFiltro = filtroVeiculo;
         this.filtroVeiculos(filtroVeiculo);
     };
@@ -493,6 +470,7 @@ var SearchPage = /** @class */ (function () {
         this.veiculoService.ultimoFiltro = filtro;
         this.veiculoService.getVeiculos(filtro).subscribe(function (data) {
             loading.dismiss();
+            data = _this.veiculoService.aplicarFiltroVelocidade(data) || [];
             if (data.length) {
                 _this.veiculoService.veiculos = data;
                 _this.veiculoService.limparMarcadores();
@@ -607,7 +585,7 @@ var SearchPage = /** @class */ (function () {
     };
     SearchPage = __decorate([
         Object(__WEBPACK_IMPORTED_MODULE_7__angular_core__["Component"])({
-            selector: 'page-search',template:/*ion-inline-start:"C:\Users\User\Downloads\mfleet\mobileFleet-main\mobileFleet-main\src\pages\search\search.html"*/'<ion-header>\n\n  <ion-navbar>\n    <ion-title center text-center>{{ \'SEARCH_TITLE\' | translate }}</ion-title>\n\n    <ion-buttons end>\n      <button ion-button icon-only (click)="logout()">\n        <ion-icon name="md-exit"></ion-icon>\n        {{ \'EXIT\' | translate }}\n      </button>\n    </ion-buttons>\n  </ion-navbar>\n\n</ion-header>\n\n\n<ion-content>\n  <form [formGroup]="form">\n    <ion-list>\n\n\n      <ion-item>\n        <ion-label>{{ \'IGNITION\' | translate }}</ion-label>\n        <ion-select formControlName="ignicao">\n          <ion-option value="" checked="true">{{ \'SELECT\' | translate }}</ion-option>\n          <ion-option value="L">{{ \'ON\' | translate }}</ion-option>\n          <ion-option value="D">{{ \'OFF\' | translate }}</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>{{ \'CHANNEL\' | translate }}</ion-label>\n        <ion-select formControlName="inter">\n          <ion-option value="" checked="true">{{ \'SELECT\' | translate }}</ion-option>\n          <ion-option value="GSM">GSM</ion-option>\n          <ion-option value="SAT">SAT</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>{{ \'TECHNOLOGY\' | translate }}</ion-label>\n        <ion-select formControlName="tecnologia">\n          <ion-option value="" selected>{{ \'SELECT\' | translate }}</ion-option>\n          <ion-option value="0">HPS Sux</ion-option>\n          <ion-option value="1">HPS Mxk</ion-option>\n          <ion-option value="2">HPS Gdn</ion-option>\n          <ion-option value="3">HPS Hdb</ion-option>\n          <ion-option value="4">HPS Dual</ion-option>\n          <ion-option value="5">HPS Sat</ion-option>\n          <ion-option value="6">HPS Hdg</ion-option>\n          <ion-option value="7">HPS Qtt</ion-option>\n          <ion-option value="8">HPS Hbq</ion-option>\n          <ion-option value="9">HPS Skp</ion-option>\n          <ion-option value="10">HPS Sun</ion-option>\n          <ion-option value="11">HPS Scs</ion-option>\n          <ion-option value="18">HPS Hbs</ion-option>\n          <ion-option value="17">HPS Wli</ion-option>\n          <ion-option value="23">HPS Flex</ion-option>\n          <ion-option value="24">HPS Isca</ion-option>\n          <!-- <ion-option value="100">HPS Tlk</ion-option> -->\n\n        </ion-select>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>{{ \'PLATE\' | translate }}</ion-label>\n        <ion-input formControlName="plcVei"></ion-input>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>{{ \'DESCRIPTION\' | translate }}</ion-label>\n        <ion-input formControlName="dscVei"></ion-input>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>{{ \'TERMINAL\' | translate }}</ion-label>\n        <ion-input formControlName="equipamento"></ion-input>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>{{ \'POINT\' | translate }}</ion-label>\n        <ion-input formControlName="pontoMP"></ion-input>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>id</ion-label>\n        <ion-input formControlName="idVei"></ion-input>\n      </ion-item>\n\n      <ion-item>\n        <button ion-item (click)="openModalCliente()">\n          <ion-icon name="ios-search"></ion-icon>\n          {{cliente == null ? (\'CLIENT\' | translate) : cliente.nome }}\n        </button>\n      </ion-item>\n\n    </ion-list>\n  </form>\n</ion-content>\n\n<ion-footer>\n  <button ion-button block color="secondary" (click)="filtrar()">\n    <ion-icon name="ios-search"></ion-icon> &nbsp; {{ \'FILTER\' | translate }}\n  </button>\n</ion-footer>\n'/*ion-inline-end:"C:\Users\User\Downloads\mfleet\mobileFleet-main\mobileFleet-main\src\pages\search\search.html"*/
+            selector: 'page-search',template:/*ion-inline-start:"C:\Users\User\Downloads\mfleet\mobileFleet-main\mobileFleet-main\src\pages\search\search.html"*/'<ion-header>\n\n  <ion-navbar>\n    <ion-title center text-center>{{ \'SEARCH_TITLE\' | translate }}</ion-title>\n\n    <ion-buttons end>\n      <button ion-button icon-only (click)="logout()">\n        <ion-icon name="md-exit"></ion-icon>\n        {{ \'EXIT\' | translate }}\n      </button>\n    </ion-buttons>\n  </ion-navbar>\n\n</ion-header>\n\n\n<ion-content>\n  <form [formGroup]="form">\n    <ion-list>\n\n\n      <ion-item>\n        <ion-label>{{ \'IGNITION\' | translate }}</ion-label>\n        <ion-select formControlName="ignicao">\n          <ion-option value="" checked="true">{{ \'SELECT\' | translate }}</ion-option>\n          <ion-option value="L">{{ \'ON\' | translate }}</ion-option>\n          <ion-option value="D">{{ \'OFF\' | translate }}</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <ion-item class="filtro-velocidade">\n        <ion-label>{{ \'SPEED\' | translate }}</ion-label>\n        <div item-content class="vel-campos">\n          <select formControlName="velOp" class="vel-op">\n            <option value=">">&gt;</option>\n            <option value="<">&lt;</option>\n            <option value="=">=</option>\n          </select>\n          <input type="number" min="0" inputmode="numeric" formControlName="velValor" class="vel-valor" placeholder="0">\n          <span class="vel-unidade">km/h</span>\n        </div>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>{{ \'CHANNEL\' | translate }}</ion-label>\n        <ion-select formControlName="inter">\n          <ion-option value="" checked="true">{{ \'SELECT\' | translate }}</ion-option>\n          <ion-option value="GSM">GSM</ion-option>\n          <ion-option value="SAT">SAT</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>{{ \'TECHNOLOGY\' | translate }}</ion-label>\n        <ion-select formControlName="tecnologia">\n          <ion-option value="" selected>{{ \'SELECT\' | translate }}</ion-option>\n          <ion-option value="0">HPS Sux</ion-option>\n          <ion-option value="1">HPS Mxk</ion-option>\n          <ion-option value="2">HPS Gdn</ion-option>\n          <ion-option value="3">HPS Hdb</ion-option>\n          <ion-option value="4">HPS Dual</ion-option>\n          <ion-option value="5">HPS Sat</ion-option>\n          <ion-option value="6">HPS Hdg</ion-option>\n          <ion-option value="7">HPS Qtt</ion-option>\n          <ion-option value="8">HPS Hbq</ion-option>\n          <ion-option value="9">HPS Skp</ion-option>\n          <ion-option value="10">HPS Sun</ion-option>\n          <ion-option value="11">HPS Scs</ion-option>\n          <ion-option value="18">HPS Hbs</ion-option>\n          <ion-option value="17">HPS Wli</ion-option>\n          <ion-option value="23">HPS Flex</ion-option>\n          <ion-option value="24">HPS Isca</ion-option>\n          <!-- <ion-option value="100">HPS Tlk</ion-option> -->\n\n        </ion-select>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>{{ \'PLATE\' | translate }}</ion-label>\n        <ion-input formControlName="plcVei"></ion-input>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>{{ \'DESCRIPTION\' | translate }}</ion-label>\n        <ion-input formControlName="dscVei"></ion-input>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>{{ \'TERMINAL\' | translate }}</ion-label>\n        <ion-input formControlName="equipamento"></ion-input>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>{{ \'POINT\' | translate }}</ion-label>\n        <ion-input formControlName="pontoMP"></ion-input>\n      </ion-item>\n\n      <ion-item>\n        <ion-label>id</ion-label>\n        <ion-input formControlName="idVei"></ion-input>\n      </ion-item>\n\n      <ion-item>\n        <button ion-item (click)="openModalCliente()">\n          <ion-icon name="ios-search"></ion-icon>\n          {{cliente == null ? (\'CLIENT\' | translate) : cliente.nome }}\n        </button>\n      </ion-item>\n\n    </ion-list>\n  </form>\n</ion-content>\n\n<ion-footer>\n  <button ion-button block color="secondary" (click)="filtrar()">\n    <ion-icon name="ios-search"></ion-icon> &nbsp; {{ \'FILTER\' | translate }}\n  </button>\n</ion-footer>\n'/*ion-inline-end:"C:\Users\User\Downloads\mfleet\mobileFleet-main\mobileFleet-main\src\pages\search\search.html"*/
         }),
         __metadata("design:paramtypes", [__WEBPACK_IMPORTED_MODULE_8_ionic_angular__["NavController"], __WEBPACK_IMPORTED_MODULE_8_ionic_angular__["NavParams"], __WEBPACK_IMPORTED_MODULE_9__providers__["b" /* Items */],
             __WEBPACK_IMPORTED_MODULE_6__angular_forms__["FormBuilder"],
