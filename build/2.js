@@ -21,13 +21,6 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 
-
-
-
-
-
-
-
 var ListMasterPageModule = /** @class */ (function () {
     function ListMasterPageModule() {
     }
@@ -608,6 +601,7 @@ var ListMasterPage = /** @class */ (function () {
     ListMasterPage.prototype.doRefresh = function (refresher) {
         var _this = this;
         this.veiculoService.getVeiculos(this.veiculoService.ultimoFiltro).subscribe(function (data) {
+            data = _this.veiculoService.aplicarFiltroVelocidade(data) || [];
             if (data.length) {
                 _this.veiculoService.veiculos = data;
                 _this.veiculoService.limparMarcadores();
